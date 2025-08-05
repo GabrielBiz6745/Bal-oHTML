@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #balao {
+            position: relative;
+        }
+    </style>
+
+    <img id="balao" src="https://passeiodebalaobr.com.br/wp-content/uploads/2022/09/BALAO-HEADLINE-1.png" width="100px">
+
+    <script>
+        var _balao = document.querySelector('#balao');
+        
+        document.addEventListener('click' , function (e) {
+            var offsetX = e.clientX;
+            var offsetY = e.clientY;
+
+            _balao.style.left = offsetX + 'px';
+            _balao.style.top = offsetY + 'px';
+        });
+        
+        function movimenta_balao(clickX, clickY) {
+            var _balaoBCR = _balao.getBoundingClientRect(),
+                balaoX = _balaoBCR.left,
+                balaoY = _balaoBCR.top;
+
+            console.dir(`Click na tela:
+                x → ${clickX}
+                y → ${clickX}
+                Posição do balão:
+                x → ${balaoX} 
+                y → ${balaoY}`
+            );
+        }
+
+        function printMousePos(event) {
+            movimenta_balao(event.clientX, event.clientY);
+        }
+        document.addEventListener("click", printMousePos);
+    </script>
+
+</body>
+
+</html>
